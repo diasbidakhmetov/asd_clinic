@@ -1,0 +1,10 @@
+{
+    "/static/images/test_images/test_image_1.jpeg": {
+        "interest_zone": 53,
+        "neutral_zone": 9
+    },
+    "/static/images/test_images/test_image_2.jpeg": {
+        "interest_zone": 68,
+        "neutral_zone": 14
+    }
+}

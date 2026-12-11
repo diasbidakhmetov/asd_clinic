@@ -1,0 +1,96 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% load l10n %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'css/table.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="results-page">
+
+    <section class="results-hero">
+        <div class="results-hero__text">
+            <span class="section-kicker">Тест нәтижесі</span>
+            <h1>{{ results.test_type }}</h1>
+            <p class="results-hero__lead">
+                {{ user.last_name }} {{ user.first_name }}{% if user.father_name %} {{ user.father_name }}{% endif %}
+                · {{ results.date_taken|date:"d.m.Y H:i" }}
+            </p>
+        </div>
+
+        <div class="results-hero__summary">
+            <span class="section-kicker">Қорытынды</span>
+            <p>{{ cars.0.description }}</p>
+        </div>
+    </section>
+
+    <div class="results-layout">
+
+        <div class="results-main">
+            <div class="section-heading">
+                <span class="section-kicker">Толық талдау</span>
+                <h2>Критерийлер бойынша баға</h2>
+            </div>
+
+            <div class="criteria-list">
+                {% for result in cars %}
+                    <article class="criteria-row">
+                        <span class="criteria-row__number">
+                            {% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}
+                        </span>
+
+                        <div class="criteria-row__body">
+                            <h4>{{ result.question }}</h4>
+                            {% if result.answer and result.answer|stringformat:"s" != result.score|stringformat:"s" %}
+                                <p>{{ result.answer }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="criteria-row__side">
+                            <span class="score-pill" title="Балл">{{ result.score }}</span>
+                            <div class="score-bar" aria-hidden="true">
+                                <span style="width: calc({{ result.score|unlocalize }} / 4 * 100%)"></span>
+                            </div>
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="results-empty">Жауаптар табылмады.</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <aside class="results-aside">
+            <div class="info-panel">
+                <h3>Мәліметтер</h3>
+                <dl>
+                    <div><dt>Аты-жөні</dt><dd>{{ user.last_name }} {{ user.first_name }}{% if user.father_name %} {{ user.father_name }}{% endif %}</dd></div>
+                    <div><dt>Жасы</dt><dd>{{ results.age }}</dd></div>
+                    <div><dt>Тест түрі</dt><dd>{{ results.test_type }}</dd></div>
+                    <div><dt>Жалпы балл</dt><dd>{{ cars.0.score }}</dd></div>
+                    <div><dt>Өту күні</dt><dd>{{ results.date_taken|date:"d.m.Y H:i:s" }}</dd></div>
+                </dl>
+            </div>
+
+            <section class="medical-note">
+                <div class="medical-note__icon" aria-hidden="true">!</div>
+                <div>
+                    <strong>Маңызды ақпарат</strong>
+                    <p>Онлайн бағалау нәтижелері маманның қорытындысын алмастырмайды.</p>
+                    <p>Нәтижелерді білікті мамандармен талқылаңыз.</p>
+                </div>
+            </section>
+
+            <a href="{% url 'users:all_results' %}" class="secondary-action">← Артқа</a>
+            {% comment %}
+            <a href="{{ url_for('download_pdf') }}" class="primary-action">PDF жүктеу</a>
+            {% endcomment %}
+        </aside>
+
+    </div>
+</main>
+{% endblock %}
